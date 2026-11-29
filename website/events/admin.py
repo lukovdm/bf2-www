@@ -46,7 +46,9 @@ class RegistrationInline(TabularInline):
 def form_link_help_text():
     """How to add a form, with the address to share it with when configured."""
     text = _(
-        'Paste the share link of the form, in Google Forms under "Send" > link icon.'
+        'First publish the form ("Publish" at the top right in Google Forms), '
+        "otherwise members cannot fill it in. Then copy the responder link (the "
+        "link icon next to it) and paste it here."
     )
     email = google_forms.service_account_email()
     if not email:

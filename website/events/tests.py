@@ -438,8 +438,17 @@ class FakeGoogleForms:
         self.calls = 0
 
     def add_form(self, published, form_id="form-1", question=None):
-        self.forms[published] = {"id": form_id, "question": question, "codes": set()}
+        self.forms[published] = {
+            "id": form_id,
+            "question": question,
+            "codes": set(),
+            "published": True,
+        }
         return self.forms[published]
+
+    def is_published(self, form_id):
+        self.calls += 1
+        return self._by_id(form_id)["published"]
 
     def find_form(self, link):
         from events.google_forms import published_id
@@ -558,6 +567,38 @@ class GoogleFormsClientTest(TestCase):
         )
         self.assertEqual(client.find_form(FORM_LINK), "b")
 
+    def test_is_published(self):
+        cases = [
+            ({}, True),  # older forms without publish settings
+            ({"publishSettings": {"publishState": {"isPublished": False}}}, False),
+            (
+                {
+                    "publishSettings": {
+                        "publishState": {
+                            "isPublished": True,
+                            "isAcceptingResponses": False,
+                        }
+                    }
+                },
+                False,
+            ),
+            (
+                {
+                    "publishSettings": {
+                        "publishState": {
+                            "isPublished": True,
+                            "isAcceptingResponses": True,
+                        }
+                    }
+                },
+                True,
+            ),
+        ]
+        for response, published in cases:
+            self.assertEqual(
+                self.client_with([response]).is_published("form-1"), published
+            )
+
     def test_find_form_not_shared(self):
         client = self.client_with([{"files": []}])
         self.assertIsNone(client.find_form(FORM_LINK))
@@ -658,6 +699,22 @@ class FormSyncTest(GoogleFormsTestMixin, TestCase):
         # The common mistake of adding the address as responder
         self.assertIn("responder", self.event.google_form_error)
 
+    def test_unpublished_form_is_not_connected(self):
+        from events.form_sync import connect_form, sync_form
+
+        form = self.google.add_form("1FAIpQLSdemo")
+        form["published"] = False
+        connect_form(self.event)
+        self.assertFalse(self.event.form_connected)
+        self.assertIn("not published", self.event.google_form_error)
+        self.assertIsNone(form["question"])
+
+        # Connected on a later check once it is published
+        form["published"] = True
+        sync_form(self.event, force=True)
+        self.assertTrue(self.event.form_connected)
+        self.assertEqual(self.event.google_form_error, "")
+
     def test_connect_adds_question_and_prefills_code(self):
         from events.form_sync import connect_form
 
@@ -747,7 +804,7 @@ class FormAdminTest(GoogleFormsTestMixin, TestCase):
 
         with mock.patch("events.google_forms.service_account_email", return_value=None):
             response = self.client.get(reverse("admin:events_event_add"))
-        self.assertContains(response, "Paste the share link of the form")
+        self.assertContains(response, "First publish the form")
         self.assertNotContains(response, "person with a plus icon")
 
     def test_csv_has_form_status_and_code(self):

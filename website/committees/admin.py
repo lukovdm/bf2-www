@@ -43,7 +43,11 @@ class CommitteeAdmin(admin.ModelAdmin):
 
     def save_formset(self, request, form, formset, change):
         super().save_formset(request, form, formset, change)
-        saved = list(formset.new_objects) + [obj for obj, _f in formset.changed_objects]
+        # All added and changed memberships, changed_objects also lists the
+        # names of the changed fields, which are not needed here
+        saved = list(formset.new_objects) + [
+            obj for obj, _changed_fields in formset.changed_objects
+        ]
         for instance in saved:
             for change_message in getattr(instance, "rights_changes", []):
                 messages.warning(request, change_message)

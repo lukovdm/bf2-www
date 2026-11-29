@@ -4,6 +4,7 @@ A committee shares their Google Form with the service account of the website
 (as editor). The website then:
 
 - finds the form by its share link, through the Drive API;
+- checks that the form is published, so members can fill it in;
 - adds a "Registration code" question to the form if it is not there yet;
 - sends members a prefilled link with their registration code;
 - reads the responses to see which registration codes submitted the form.
@@ -135,6 +136,23 @@ class GoogleFormsClient:
             page_token = result.get("nextPageToken")
             if not page_token:
                 return None
+
+    def is_published(self, form_id):
+        """If members can open the form.
+
+        Since 2025 new forms have to be published in Google Forms before they
+        accept responses. Older forms have no publish settings and are always
+        published.
+        """
+        form = self._request(
+            "GET", f"{FORMS_API}/{form_id}", params={"fields": "publishSettings"}
+        )
+        state = form.get("publishSettings", {}).get("publishState")
+        if state is None:
+            return True
+        return bool(state.get("isPublished")) and bool(
+            state.get("isAcceptingResponses", True)
+        )
 
     def ensure_code_question(self, form_id):
         """Add the registration code question if needed, return its question id."""

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 10:09+0100\n"
+"POT-Creation-Date: 2026-11-29 20:26+0100\n"
 "PO-Revision-Date: 2025-10-18 12:00+0200\n"
 "Last-Translator: Luko <luko@bfrisbee2s.nl>\n"
 "Language-Team: Dutch - The Netherlands <luko@bfrisbee2s.nl>\n"
@@ -21,13 +21,15 @@ msgstr ""
 
 #: admin.py:49
 msgid ""
-"Paste the share link of the form, in Google Forms under \"Send\" > link "
-"icon."
+"First publish the form (\"Publish\" at the top right in Google Forms), "
+"otherwise members cannot fill it in. Then copy the responder link (the link "
+"icon next to it) and paste it here."
 msgstr ""
-"Plak de deellink van het formulier, in Google Forms onder \"Verzenden\" > "
-"link-icoon."
+"Publiceer het formulier eerst (\"Publiceren\" rechtsboven in Google Forms), "
+"anders kunnen leden het niet invullen. Kopieer daarna de link voor "
+"respondenten (het link-icoon ernaast) en plak die hier."
 
-#: admin.py:58
+#: admin.py:60
 msgid ""
 "Then share the form as editor, not as responder, with the address below (the"
 " person with a plus icon at the top right), so the website can check who "
@@ -37,83 +39,94 @@ msgstr ""
 "hieronder (het poppetje met een plusje rechtsboven), zodat de website kan "
 "controleren wie het heeft ingevuld:"
 
-#: admin.py:89
+#: admin.py:91
 msgid "Registration"
 msgstr "Inschrijving"
 
-#: admin.py:97
+#: admin.py:99
 msgid "Google Form"
 msgstr "Google Form"
 
-#: admin.py:128
+#: admin.py:130
 msgid "Export the registrations of the selected events"
 msgstr "Exporteer de registraties van de geselecteerde evenementen"
 
-#: admin.py:143
+#: admin.py:145
 msgid "Google Form connection"
 msgstr "Google Form koppeling"
 
-#: admin.py:173 models.py:261
+#: admin.py:175 models.py:261
 msgid "start"
 msgstr "start"
 
-#: admin.py:177 models.py:262
+#: admin.py:179 models.py:262
 msgid "end"
 msgstr "eind"
 
-#: admin.py:181 models.py:283
+#: admin.py:183 models.py:283
 msgid "dates"
 msgstr "data"
 
-#: admin.py:185 templates/events/event_detail.html:184
+#: admin.py:187 templates/events/event_detail.html:184
 msgid "registrations"
 msgstr "registraties"
 
-#: admin.py:203 models.py:260 models.py:316
+#: admin.py:205 models.py:260 models.py:316
 msgid "event"
 msgstr "evenement"
 
-#: admin.py:204
+#: admin.py:206
 msgid "first name"
 msgstr "voornaam"
 
-#: admin.py:205
+#: admin.py:207
 msgid "last name"
 msgstr "achternaam"
 
-#: admin.py:206
+#: admin.py:208
 msgid "email"
 msgstr "e-mail"
 
-#: admin.py:207
+#: admin.py:209
 msgid "phone number"
 msgstr "telefoonnummer"
 
-#: admin.py:208 models.py:319
+#: admin.py:210 models.py:319
 msgid "registration date"
 msgstr "registratie datum"
 
-#: admin.py:209 models.py:320
+#: admin.py:211 models.py:320
 msgid "has paid"
 msgstr "heeft betaald"
 
-#: admin.py:210 models.py:350
+#: admin.py:212 models.py:350
 msgid "form"
 msgstr "formulier"
 
-#: admin.py:211 models.py:343
+#: admin.py:213 models.py:343
 msgid "registration code"
 msgstr "registratiecode"
 
-#: admin.py:225
+#: admin.py:227
 msgid "yes"
 msgstr "ja"
 
-#: admin.py:225
+#: admin.py:227
 msgid "no"
 msgstr "nee"
 
-#: form_sync.py:40
+#: form_sync.py:37
+msgid ""
+"The form is not published or does not accept responses, so members cannot "
+"fill it in. Click \"Publish\" at the top right in Google Forms. The website "
+"checks again in a few minutes, or save the event again."
+msgstr ""
+"Het formulier is niet gepubliceerd of accepteert geen reacties, dus leden "
+"kunnen het niet invullen. Klik rechtsboven in Google Forms op "
+"\"Publiceren\". De website controleert het over een paar minuten opnieuw, of"
+" sla het evenement opnieuw op."
+
+#: form_sync.py:47
 #, python-format
 msgid ""
 "The website cannot find the form, it is not shared with %(email)s as editor."
@@ -126,11 +139,11 @@ msgstr ""
 "Klik in Google Forms rechtsboven op het poppetje met een plusje, voeg het "
 "adres toe bij bewerkers en sla het evenement opnieuw op."
 
-#: form_sync.py:105
+#: form_sync.py:112
 msgid "This event has no form."
 msgstr "Dit evenement heeft geen formulier."
 
-#: form_sync.py:108
+#: form_sync.py:115
 msgid ""
 "The Google Forms connection of the website is not set up, members confirm "
 "themselves that they filled in the form."
@@ -138,22 +151,22 @@ msgstr ""
 "De Google Forms koppeling van de website is niet ingesteld, leden bevestigen"
 " zelf dat ze het formulier hebben ingevuld."
 
-#: form_sync.py:112
+#: form_sync.py:119
 msgid "Connected: the website checks which members filled in the form."
 msgstr ""
 "Gekoppeld: de website controleert welke leden het formulier hebben ingevuld."
 
-#: form_sync.py:114
+#: form_sync.py:121
 #, python-format
 msgid "Last check failed: %(error)s"
 msgstr "Laatste controle mislukt: %(error)s"
 
-#: form_sync.py:119
+#: form_sync.py:126
 #, python-format
 msgid "Not connected: %(error)s"
 msgstr "Niet gekoppeld: %(error)s"
 
-#: form_sync.py:121
+#: form_sync.py:128
 #, python-format
 msgid ""
 "Not connected yet. Share the form with %(email)s as editor (not as "

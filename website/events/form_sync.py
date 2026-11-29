@@ -32,7 +32,14 @@ def connect_form(event):
         client = google_forms.get_client()
         try:
             form_id = client.find_form(event.form_link)
-            if form_id:
+            if form_id and not client.is_published(form_id):
+                event.google_form_error = _(
+                    "The form is not published or does not accept responses, so "
+                    'members cannot fill it in. Click "Publish" at the top right '
+                    "in Google Forms. The website checks again in a few minutes, "
+                    "or save the event again."
+                )
+            elif form_id:
                 event.google_form_question = client.ensure_code_question(form_id)
                 event.google_form_id = form_id
             else:

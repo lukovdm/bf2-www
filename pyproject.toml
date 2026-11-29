@@ -1,6 +1,6 @@
 [project]
 name = "bf2-www"
-version = "0.1.0"
+version = "0.2.0"
 description = "A website for the BF2's frisbee team"
 authors = [{ name = "Luko van der Maas", email = "me@luko.dev" }]
 requires-python = ">=3.13,<3.15"

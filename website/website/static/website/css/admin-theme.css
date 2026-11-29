@@ -46,6 +46,11 @@
   --button-bg: var(--bf2-orange);
   --button-hover-bg: var(--bf2-blue);
   --selected-row: #4A2E18;
+  /* Headers of collapsible fieldsets and the "Chosen" box of selectors, the
+     navy of light mode is too dark here */
+  --header-bg: #333333;
+  --secondary: #333333;
+  --breadcrumbs-bg: #333333;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -59,5 +64,8 @@
     --button-bg: var(--bf2-orange);
     --button-hover-bg: var(--bf2-blue);
     --selected-row: #4A2E18;
+    --header-bg: #333333;
+    --secondary: #333333;
+    --breadcrumbs-bg: #333333;
   }
 }

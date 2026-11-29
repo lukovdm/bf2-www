@@ -15,7 +15,7 @@ jobs:
         uses: astral-sh/setup-uv@v6
 
       - name: Install python
-        run: uv python install 3.13
+        run: uv python install
 
       - name: Install dependencies
         run: uv sync --locked
@@ -54,7 +54,7 @@ jobs:
         uses: astral-sh/setup-uv@v6
 
       - name: Install python
-        run: uv python install 3.13
+        run: uv python install
 
       - name: Install dependencies
         run: uv sync --locked

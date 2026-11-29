@@ -184,6 +184,8 @@ class EventAdminTest(TestCase):
         )
         # End of day shortcut for the time pickers (#276)
         self.assertContains(response, "admin-end-of-day.js")
+        # Help texts that also work where the browser shows no title tooltips
+        self.assertContains(response, "admin-help-tooltips.js")
 
     def test_add_event_without_dates(self):
         response = self.post_event([])

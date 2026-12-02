@@ -79,7 +79,7 @@ msgstr "lid van de commissie"
 msgid "until date can't be before since date"
 msgstr "tot datum kan niet voor de vanaf datum zijn"
 
-#: models.py:79
+#: models.py:88
 msgid "Until date can't be in the future"
 msgstr "Tot datum kan niet in de toekomst liggen"
 

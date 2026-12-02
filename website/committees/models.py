@@ -75,6 +75,8 @@ class CommitteeMembership(Model):
     def clean(self):
         if self.until and self.since and self.since >= self.until:
             raise ValidationError({"until": _("until date can't be before since date")})
+        if self.until and self.until > timezone.now().date():
+            raise ValidationError({"until": _("Until date can't be in the future")})
 
     def overlaps(self, others):
         for other in others:
@@ -186,32 +188,4 @@ def sync_committee_rights(user, committee):
         else:
             changes.append(_("%(user)s is no longer staff") % {"user": user})
 
-    return changes
-
-
-def sync_ended_memberships(user):
-    """Remove the rights of the memberships of ``user`` that have ended.
-
-    The end date of a membership can be in the future. The rights are updated
-    when a membership is saved, so this catches the memberships that ended
-    since then. Returns a list of descriptions of the changes made.
-    """
-    today = timezone.now().date()
-    active = user.committeemembership_set.exclude(until__lte=today)
-    changes = []
-    ended = user.committeemembership_set.filter(until__lte=today).select_related(
-        "committee__perm_group"
-    )
-    for committee in {membership.committee for membership in ended}:
-        if active.filter(committee=committee).exists():
-            continue
-        in_group = committee.perm_group.user_set.filter(pk=user.pk).exists()
-        lost_staff = (
-            committee.is_staff
-            and user.is_staff
-            and not user.is_superuser
-            and not active.filter(committee__is_staff=True).exists()
-        )
-        if in_group or lost_staff:
-            changes += sync_committee_rights(user, committee)
     return changes

@@ -46,6 +46,19 @@
         root = "$REPO_ROOT";
       };
 
+      # These packages lack a usable wheel on some platforms (rjsmin and
+      # rcssmin only ship Linux wheels, libsass's arm64 macOS wheel targets a
+      # newer macOS than nixpkgs), so they are built from sdist there, which
+      # needs setuptools.
+      buildSystemOverrides =
+        final: prev:
+        lib.genAttrs [ "rjsmin" "rcssmin" "libsass" ] (
+          name:
+          prev.${name}.overrideAttrs (old: {
+            nativeBuildInputs = old.nativeBuildInputs ++ final.resolveBuildSystem { setuptools = [ ]; };
+          })
+        );
+
       # Several djangocms plugins (and django-mail-template) wrongly ship a
       # top-level `tests` package in their wheels, which collide in the venv.
       venvIgnoreCollisions = [ "lib/python*/site-packages/tests/*" ];
@@ -63,6 +76,7 @@
             lib.composeManyExtensions [
               pyproject-build-systems.overlays.wheel
               overlay
+              buildSystemOverrides
             ]
           )
       );
@@ -83,12 +97,15 @@
             packages = with pkgs; [
               virtualenv
               gettext
-              gtranslator
-              poedit
               uv
               flyctl
               openssl
               httpie
+            ] ++ lib.optionals stdenv.isLinux [
+              # Not available / broken on Darwin in nixpkgs
+              gtranslator
+              poedit
+              # GCC runtime for dynamically loaded wheels
               stdenv.cc.cc.lib
               gcc
             ];

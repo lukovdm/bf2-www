@@ -1,0 +1,42 @@
+/*
+ * Extra styles for the admin (djangocms-admin-style), included by
+ * templates/admin/inc/extrastyle.html.
+ *
+ * djangocms-admin-style is loaded after this file. Selectors that override
+ * it start with `:root:not(#bf2-theme)`, which only raises the specificity.
+ */
+
+/* Help texts of the "?" icons, see admin-help-tooltips.js */
+.bf2-help-tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+}
+.bf2-help-tooltip:hover::after,
+.bf2-help-tooltip:focus::after {
+  content: attr(data-help);
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 1000;
+  width: max-content;
+  max-width: 250px;
+  margin-top: 4px;
+  padding: 6px 8px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: #333333;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+}
+
+/* The "Delete?" column of inline tables only has checkboxes for saved rows
+   (new rows have a cross), hide the header when there is nothing below it */
+.tabular table:has(td.delete):not(:has(td.delete :is(input, a:not([style*="display: none"])))) thead th:last-child {
+  visibility: hidden;
+}

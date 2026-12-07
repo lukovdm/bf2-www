@@ -1,12 +1,10 @@
-version: '3'
-
 services:
   db:
-    image: "postgres:13"
+    image: "postgres:19"
     env_file:
       - config/secrets.env
     volumes:
-      - database_volume:/var/lib/postgresql/data/
+      - database_volume:/var/lib/postgresql/
     networks:
       - db_network
 
@@ -75,11 +73,11 @@ volumes:
     driver: local
     driver_opts:
       type: none
-      device: ${PWD}/dhparam/
+      device: /home/luko/bf2-www/dhparam/
       o: bind
   nginx_logs:
     driver: local
     driver_opts:
       type: none
-      device: ${PWD}/log/nginx/
+      device: /home/luko/bf2-www/log/nginx/
       o: bind

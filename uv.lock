@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.13, <3.15"
 
 [[package]]
@@ -87,7 +87,7 @@ requires-dist = [
     { name = "django-filer", specifier = ">=3.6.0,<4" },
     { name = "django-import-export", specifier = ">=4.4.6,<5" },
     { name = "django-mail-template", specifier = ">=0.1.11,<0.2" },
-    { name = "django-mptt", specifier = ">=0.22.0,<0.23" },
+    { name = "django-mptt", specifier = ">=0.25,<0.26" },
     { name = "django-parler", specifier = ">=2.4,<3" },
     { name = "django-sass-processor", specifier = ">=1.4.2,<2" },
     { name = "djangocms-admin-style", specifier = ">=3.3.1,<4" },
@@ -346,14 +346,14 @@ wheels = [
 
 [[package]]
 name = "django-mptt"
-version = "0.22.0"
+version = "0.25.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django-js-asset" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3b/a2/83c5f9e9248f8aca4336e48782eda86c5559d494a285fcb46c51da4b5329/django_mptt-0.22.0.tar.gz", hash = "sha256:9db42a5d1af9ae732cddf3235d6af0dabf9b8ec9ff89f21147af059d61189a02", size = 75106, upload-time = "2026-11-21T12:42:10.185Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/60/37/8f6a9b0f7bef13a565d70d814f87d8746098391a2f66a81f5426e58e9ffa/django_mptt-0.25.0.tar.gz", hash = "sha256:7ff63ec3533ea9abab73de0e71709d2838d9e04d3cac94f89ebccc658ffa1224", size = 77058, upload-time = "2026-12-20T09:31:29.124Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fa/83/a1e1e9a4755c4fcaa23302c49e8d89587b609be388386a70efe029f71a46/django_mptt-0.22.0-py3-none-any.whl", hash = "sha256:2101e98d04230b4eeff8c7d5ed7fc3382a219ac74b5085a450cc1a3335e763d6", size = 122625, upload-time = "2026-11-21T12:42:08.724Z" },
+    { url = "https://files.pythonhosted.org/packages/4d/e8/5bcb274b646fed624227ff5b477545ab8abf857a31f8627a5f4873c2b862/django_mptt-0.25.0-py3-none-any.whl", hash = "sha256:7303f1a4d1d3d1eb2ffea20c45916d71420344208e5460cd2ce65489d278e729", size = 124557, upload-time = "2026-12-20T09:31:27.852Z" },
 ]
 
 [[package]]

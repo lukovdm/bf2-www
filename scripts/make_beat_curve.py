@@ -42,6 +42,8 @@ NOTE_LOOK_BACK = 0.1  # seconds: how far back to compare the loudness with
 NOTE_RISE = 0.3  # how much louder, compared to the loudest moment around it
 NOTE_AROUND = 1.0  # seconds before and after that count as "around it"
 NOTE_MIN_GAP = 0.2  # seconds: notes closer together than this count as one
+NOTE_HEIGHT = 0.5  # how far the fin moves on a note, compared to a dun; it stays up the rest
+NOTE_EASE_IN = 0.5  # seconds to rise from the slow part to where the fast part moves
 
 
 def loudness(song: Path) -> list[float]:
@@ -130,7 +132,7 @@ def fin_height(progress: float) -> float:
     return 0.5 + 0.5 * math.cos((progress - TOP) / (1 - TOP) * math.pi)  # sink smoothly
 
 
-def beat_curve(times: list[float], length: int) -> list[float]:
+def beat_curve(times: list[float], length: int, fast_from: float | None) -> list[float]:
     curve = []
     dun = 0
     for i in range(length):
@@ -139,7 +141,12 @@ def beat_curve(times: list[float], length: int) -> list[float]:
             dun += 1
         if dun + 1 < len(times) and time >= times[dun]:
             start, end = times[dun], times[dun + 1]
-            curve.append(round(fin_height((time - start) / (end - start)), 3))
+            height = fin_height((time - start) / (end - start))
+            if fast_from is not None and time >= fast_from:
+                # Smaller movements near the top, after rising there from the slow part.
+                rest = math.sin(min((time - fast_from) / NOTE_EASE_IN, 1) * math.pi / 2)
+                height = NOTE_HEIGHT * height + (1 - NOTE_HEIGHT) * rest
+            curve.append(round(height, 3))
         else:
             curve.append(0)
     return curve
@@ -154,7 +161,7 @@ def main() -> None:
     loud = loudness(args.song)
     times = duns(loud, args.fast_from)
     target = args.song.with_suffix(".beat.json")
-    curve = beat_curve(times, len(loud))
+    curve = beat_curve(times, len(loud), args.fast_from)
     target.write_text(json.dumps({"rate": RATE, "values": curve}, separators=(",", ":")) + "\n")
     print(f"Wrote {target}")
     print("Duns start at:", " ".join(f"{time:.2f}" for time in times[:-1]))

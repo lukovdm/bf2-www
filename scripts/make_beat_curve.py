@@ -5,15 +5,20 @@ lets the shark fin rise and sink once on every "dun" of the song. It reads how
 high the fin is over time from a JSON file next to the song. Run this again
 when the song changes:
 
-    python3 scripts/make_beat_curve.py website/website/static/website/sounds/jaws_short.wav
+    python3 scripts/make_beat_curve.py website/website/static/website/sounds/jaws_short.wav --fast-from 7.7
 
 It writes jaws_short.beat.json next to the song. Needs ffmpeg.
 
 Every "dun" is a swell in loudness with a quieter moment before the next one.
 The script finds those quiet moments, and lets the fin rise at the start of
 each swell and sink back down by the start of the next one.
+
+When the music speeds up, the swells run together. From --fast-from seconds
+on, the fin rises on every note instead: wherever the song suddenly gets
+louder. That is faster and a bit more chaotic.
 """
 
+import argparse
 import array
 import json
 import math
@@ -31,6 +36,12 @@ MIN_DUN = 0.3  # seconds: quiet moments closer together than this count as one
 MAX_DUN = 1.6  # seconds: longer swells are split, the dips between them were missed
 SILENCE = 0.05  # loudness, compared to the loudest moment, below which the song is silent
 TOP = 0.3  # part of each dun the fin takes to rise; it sinks in the rest
+
+# Notes in the fast part: a note starts where the song suddenly gets louder.
+NOTE_LOOK_BACK = 0.1  # seconds: how far back to compare the loudness with
+NOTE_RISE = 0.3  # how much louder, compared to the loudest moment around it
+NOTE_AROUND = 1.0  # seconds before and after that count as "around it"
+NOTE_MIN_GAP = 0.2  # seconds: notes closer together than this count as one
 
 
 def loudness(song: Path) -> list[float]:
@@ -59,7 +70,24 @@ def smooth(values: list[float]) -> list[float]:
     return result
 
 
-def duns(loud: list[float]) -> list[float]:
+def notes(loud: list[float]) -> list[float]:
+    """The times in seconds where the song suddenly gets louder."""
+    back = round(NOTE_LOOK_BACK * RATE)
+    around = round(NOTE_AROUND * RATE)
+    rise = []
+    for i, value in enumerate(loud):
+        before = loud[max(0, i - back) : i] or [value]
+        loudest = max(loud[max(0, i - around) : i + around + 1]) or 1
+        rise.append((value - min(before)) / loudest)
+    found = []
+    for i in range(1, len(rise) - 1):
+        is_peak = rise[i - 1] <= rise[i] >= rise[i + 1]
+        if rise[i] > NOTE_RISE and is_peak and (not found or i / RATE - found[-1] >= NOTE_MIN_GAP):
+            found.append(i / RATE)
+    return found
+
+
+def duns(loud: list[float], fast_from: float | None) -> list[float]:
     """The times in seconds where the duns start, and where the last one ends."""
     level = smooth(loud)
     around = round(LOOK_AROUND * RATE)
@@ -81,8 +109,12 @@ def duns(loud: list[float]) -> list[float]:
     sounding = [i for i, value in enumerate(loud) if value > SILENCE * loudest]
     if not sounding:
         return []
-    starts = [sounding[0] / RATE] + [i / RATE for i in quiet if sounding[0] < i < sounding[-1]]
-    starts.append(sounding[-1] / RATE)
+    first, last = sounding[0] / RATE, sounding[-1] / RATE
+    starts = [first] + [i / RATE for i in quiet if first < i / RATE < last]
+    if fast_from is not None and first < fast_from < last:
+        starts = [time for time in starts if time < fast_from] + [fast_from]
+        starts += [time for time in notes(loud) if fast_from + NOTE_MIN_GAP <= time < last]
+    starts.append(last)
 
     split = [starts[0]]
     for start, end in zip(starts, starts[1:]):
@@ -98,12 +130,10 @@ def fin_height(progress: float) -> float:
     return 0.5 + 0.5 * math.cos((progress - TOP) / (1 - TOP) * math.pi)  # sink smoothly
 
 
-def beat_curve(song: Path) -> list[float]:
-    loud = loudness(song)
-    times = duns(loud)
+def beat_curve(times: list[float], length: int) -> list[float]:
     curve = []
     dun = 0
-    for i in range(len(loud)):
+    for i in range(length):
         time = i / RATE
         while dun + 1 < len(times) and time >= times[dun + 1]:
             dun += 1
@@ -116,13 +146,18 @@ def beat_curve(song: Path) -> list[float]:
 
 
 def main() -> None:
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    song = Path(sys.argv[1])
-    target = song.with_suffix(".beat.json")
-    target.write_text(json.dumps({"rate": RATE, "values": beat_curve(song)}, separators=(",", ":")) + "\n")
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("song", type=Path)
+    parser.add_argument("--fast-from", type=float, metavar="SECONDS", help="where the music speeds up")
+    args = parser.parse_args()
+
+    loud = loudness(args.song)
+    times = duns(loud, args.fast_from)
+    target = args.song.with_suffix(".beat.json")
+    curve = beat_curve(times, len(loud))
+    target.write_text(json.dumps({"rate": RATE, "values": curve}, separators=(",", ":")) + "\n")
     print(f"Wrote {target}")
-    print("Duns start at:", " ".join(f"{time:.2f}" for time in duns(loudness(song))[:-1]))
+    print("Duns start at:", " ".join(f"{time:.2f}" for time in times[:-1]))
 
 
 if __name__ == "__main__":

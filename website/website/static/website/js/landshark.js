@@ -67,6 +67,7 @@
         var shark = document.createElement("img");
         shark.src = imageUrl;
         shark.alt = "";
+        shark.className = "nodeco"; // no rounded corners or box shadow from the global img style
         shark.style.cssText =
             "position:absolute;left:0;bottom:0;display:block;width:clamp(120px,35vw,280px);height:auto;";
         ocean.appendChild(shark);

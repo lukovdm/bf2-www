@@ -2,9 +2,9 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="30.504972mm"
-   height="28.470833mm"
-   viewBox="0 0 30.504972 28.470833"
+   width="27.070696mm"
+   height="22.109053mm"
+   viewBox="0 0 27.070696 22.109053"
    version="1.1"
    id="svg1"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
@@ -23,10 +23,10 @@
      inkscape:document-units="mm"
      inkscape:export-bgcolor="#ffffff00">
     <inkscape:page
-       x="-3.6494449e-21"
+       x="1.1503137e-22"
        y="0"
-       width="30.504972"
-       height="28.470833"
+       width="27.070698"
+       height="22.109053"
        id="page2"
        margin="0"
        bleed="0" />
@@ -37,21 +37,24 @@
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
      id="layer1"
-     transform="translate(-34.929792,-92.227755)">
+     transform="translate(-38.311869,-94.895851)">
     <path
        id="path3"
-       style="fill:#fb8058;stroke-linecap:round"
-       d="m 48.737077,105.44163 a 10.425513,10.679794 0 0 0 -10.425204,10.67996 10.425513,10.679794 0 0 0 1.005624,4.57699 h 18.83916 a 10.425513,10.679794 0 0 0 1.00614,-4.57699 10.425513,10.679794 0 0 0 -10.42572,-10.67996 z" />
+       style="fill:#fb8058;stroke-width:0.960437;stroke-linecap:round"
+       d="m 48.737077,107.13697 a 10.425513,9.8514966 0 0 0 -10.425204,9.83212 h 20.850924 a 10.425513,9.8514966 0 0 0 -10.42572,-9.83212 z"
+       inkscape:export-filename="landshark.svg"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
     <ellipse
-       style="fill:#ffffff;stroke:#d4d4d4;stroke-width:0.92724;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1"
+       style="fill:#ffffff;stroke:#d4d4d4;stroke-width:0.76588;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1"
        id="path1"
-       cx="48.567635"
-       cy="105.61131"
-       rx="13.174223"
-       ry="12.919942" />
+       cx="53.314213"
+       cy="105.95037"
+       rx="10.881616"
+       ry="10.671585" />
     <path
        id="path2"
-       style="fill:#fca589;stroke-linecap:round"
-       d="m 54.076803,106.28912 a 11.357876,10.849316 0 0 0 -11.357447,10.84947 11.357876,10.849316 0 0 0 0.628902,3.55999 h 21.457605 a 11.357876,10.849316 0 0 0 0.628903,-3.55999 11.357876,10.849316 0 0 0 -11.357963,-10.84947 z" />
+       style="fill:#fca589;stroke-width:1.00098;stroke-linecap:round"
+       d="m 54.076803,107.13839 a 11.357876,10.870625 0 0 0 -11.305254,9.8307 h 22.611023 a 11.357876,10.870625 0 0 0 -11.305769,-9.8307 z" />
   </g>
 </svg>

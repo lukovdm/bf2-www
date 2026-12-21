@@ -7,7 +7,6 @@
     var FALLBACK_DURATION_MS = 10000; // used when the audio duration is unknown
     var FIN_WIDTH = 0.1; // fraction of the box width
     var POP_MS = 700; // how long the fin takes to pop up and to sink
-    var FIN_RATIO = 28.470833 / 30.504972; // height / width of landshark.svg
     var MIN_BOX_WIDTH = 80; // ignore tiny white things such as badges
     var IGNORE = "a, button, input, select, textarea, label, summary, iframe, [role=button]";
 
@@ -109,7 +108,7 @@
         var frame;
         function follow() {
             var rect = box.getBoundingClientRect();
-            var height = rect.width * FIN_WIDTH * FIN_RATIO;
+            var height = fin.offsetHeight;
             water.style.left = rect.left + "px";
             water.style.width = rect.width + "px";
             water.style.top = rect.top - height + "px";

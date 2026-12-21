@@ -1,9 +1,9 @@
 """Make the beat curve of the land shark song.
 
 The land shark easter egg (website/website/static/website/js/landshark.js)
-lets the shark fin dip on the beat of the song. It reads how loud the song is
-over time from a JSON file next to the song. Run this again when the song
-changes:
+lets the shark fin rise on every note of the song and sink in between. It reads
+when the notes are from a JSON file next to the song. Run this again when the
+song changes:
 
     python3 scripts/make_beat_curve.py website/website/static/website/sounds/jaws_short.wav
 
@@ -17,13 +17,21 @@ import subprocess
 import sys
 from pathlib import Path
 
-SAMPLE_RATE = 48000
-RATE = 60  # loudness values per second of the song
-RELEASE = 0.8  # how much of a dip is left one value later, so the fin rises smoothly
-CONTRAST = 1.5  # higher makes soft notes smaller compared to loud ones
+SAMPLE_RATE = 8000  # plenty to hear where the notes are
+RATE = 60  # curve values per second of the song
+
+# Finding the notes: a note starts where the song suddenly gets louder.
+LOOK_BACK = 0.1  # seconds: how far back to compare the loudness with
+RISE = 0.3  # how much louder, compared to the loudest moment around it
+LOCAL = 1.0  # seconds before and after that count as "around it"
+MIN_GAP = 0.2  # seconds: notes closer together than this count as one
+
+# The fin on each note: up in UP seconds, then sinking until the next note.
+UP = 0.08
+SINK = 0.25  # seconds for the fin to sink about two thirds of the way down
 
 
-def beat_curve(song: Path) -> list[float]:
+def loudness(song: Path) -> list[float]:
     raw = subprocess.run(
         ["ffmpeg", "-v", "error", "-i", str(song), "-ac", "1", "-ar", str(SAMPLE_RATE), "-f", "s16le", "-"],
         check=True,
@@ -33,19 +41,47 @@ def beat_curve(song: Path) -> list[float]:
     samples.frombytes(raw)
     if sys.byteorder == "big":
         samples.byteswap()
-
     size = SAMPLE_RATE // RATE
-    curve = []
-    previous = 0.0
-    for start in range(0, len(samples) - size + 1, size):
-        window = samples[start : start + size]
-        loudness = math.sqrt(sum(x * x for x in window) / size)
-        # Dip at once on a note, rise back slowly after it.
-        previous = max(loudness, previous * RELEASE)
-        curve.append(previous)
+    return [
+        math.sqrt(sum(x * x for x in samples[start : start + size]) / size)
+        for start in range(0, len(samples) - size + 1, size)
+    ]
 
-    loudest = max(curve) or 1
-    return [round((value / loudest) ** CONTRAST, 3) for value in curve]
+
+def notes(loud: list[float]) -> list[float]:
+    """The times in seconds where the notes start."""
+    back = round(LOOK_BACK * RATE)
+    local = round(LOCAL * RATE)
+    rise = []
+    for i, value in enumerate(loud):
+        before = loud[max(0, i - back) : i] or [value]
+        loudest = max(loud[max(0, i - local) : i + local + 1]) or 1
+        rise.append((value - min(before)) / loudest)
+
+    found = []
+    for i in range(1, len(rise) - 1):
+        is_peak = rise[i - 1] <= rise[i] >= rise[i + 1]
+        if rise[i] > RISE and is_peak and (not found or i / RATE - found[-1] >= MIN_GAP):
+            found.append(i / RATE)
+    return found
+
+
+def fin_height(since_note: float) -> float:
+    """How far up the fin is, 0 to 1, this many seconds after a note."""
+    if since_note < UP:
+        return math.sin(since_note / UP * math.pi / 2)  # ease out
+    return math.exp(-(since_note - UP) / SINK)
+
+
+def beat_curve(song: Path) -> list[float]:
+    loud = loudness(song)
+    starts = notes(loud)
+    curve = []
+    for i in range(len(loud)):
+        time = i / RATE
+        heights = [fin_height(time - start) for start in starts if 0 <= time - start]
+        curve.append(round(max(heights[-2:], default=0), 3))
+    return curve
 
 
 def main() -> None:
@@ -53,7 +89,8 @@ def main() -> None:
         sys.exit(__doc__)
     song = Path(sys.argv[1])
     target = song.with_suffix(".beat.json")
-    target.write_text(json.dumps({"rate": RATE, "values": beat_curve(song)}, separators=(",", ":")) + "\n")
+    curve = beat_curve(song)
+    target.write_text(json.dumps({"rate": RATE, "values": curve}, separators=(",", ":")) + "\n")
     print(f"Wrote {target}")
 
 

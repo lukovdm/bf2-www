@@ -8,7 +8,7 @@
     var FIN_WIDTH = 0.1; // fraction of the box width
     var POP_MS = 700; // how long the fin takes to pop up and to sink
     var CORNER_GAP_PX = 4; // extra room between the fin and a rounded corner
-    var BEAT_DEPTH = 0.18; // how far the fin dips on the loudest note, as a fraction of its height
+    var BEAT_DEPTH = 0.18; // how far the fin sinks between notes, as a fraction of its height
     var BOB_DEPTH = 0.08; // without the beat curve: a steady dip...
     var BOB_MS = 650; // ...down or back up in this time
     var MIN_BOX_WIDTH = 80; // ignore tiny white things such as badges
@@ -24,7 +24,7 @@
     var lastBox = null;
     var running = false;
     var audio = null;
-    var beat = null; // how loud the song is over time: {rate: values per second, values: 0 to 1}
+    var beat = null; // where the fin is over time: {rate: values per second, values: 1 up on a note, 0 down}
 
     // The beat curve is made once from the song by scripts/make_beat_curve.py.
     function loadBeat() {
@@ -161,7 +161,7 @@
                     bob = null;
                 }
                 var index = Math.min(Math.floor(audio.currentTime * beat.rate), beat.values.length - 1);
-                image.style.transform = "translateY(" + beat.values[index] * BEAT_DEPTH * 100 + "%)";
+                image.style.transform = "translateY(" + (1 - beat.values[index]) * BEAT_DEPTH * 100 + "%)";
             }
             frame = requestAnimationFrame(follow);
         }

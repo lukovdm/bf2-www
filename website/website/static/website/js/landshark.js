@@ -7,6 +7,7 @@
     var FALLBACK_DURATION_MS = 10000; // used when the audio duration is unknown
     var FIN_WIDTH = 0.1; // fraction of the box width
     var POP_MS = 700; // how long the fin takes to pop up and to sink
+    var CORNER_GAP_PX = 4; // extra room between the fin and a rounded corner
     var MIN_BOX_WIDTH = 80; // ignore tiny white things such as badges
     var IGNORE = "a, button, input, select, textarea, label, summary, iframe, [role=button]";
 
@@ -100,17 +101,26 @@
         fin.alt = "";
         fin.className = "nodeco"; // no rounded corners or box shadow from the global img style
         fin.style.cssText =
-            "position:absolute;left:0;bottom:0;display:block;width:" + FIN_WIDTH * 100 + "%;height:auto;";
+            "position:absolute;left:0;bottom:0;display:block;height:auto;";
         water.appendChild(fin);
         document.body.appendChild(water);
+
+        // Stay clear of the rounded top corners of the box, so the fin never
+        // pops up over a corner where the box edge already curves down.
+        var style = getComputedStyle(box);
+        var inset = Math.max(
+            parseFloat(style.borderTopLeftRadius) || 0,
+            parseFloat(style.borderTopRightRadius) || 0
+        ) + CORNER_GAP_PX;
 
         // Keep the strip on the top edge of the box while scrolling or resizing.
         var frame;
         function follow() {
             var rect = box.getBoundingClientRect();
+            fin.style.width = rect.width * FIN_WIDTH + "px";
             var height = fin.offsetHeight;
-            water.style.left = rect.left + "px";
-            water.style.width = rect.width + "px";
+            water.style.left = rect.left + inset + "px";
+            water.style.width = Math.max(rect.width - 2 * inset, 0) + "px";
             water.style.top = rect.top - height + "px";
             water.style.height = height + "px";
             frame = requestAnimationFrame(follow);
@@ -121,10 +131,10 @@
             ? audio.duration * 1000
             : FALLBACK_DURATION_MS;
 
-        // The fin pops up at the left end of the box, swims to the right end
-        // and sinks back down. The fin is a tenth of the box, so moving it 900%
-        // of its own width puts it at the right end.
-        var end = (1 / FIN_WIDTH - 1) * 100 + "%";
+        // The fin pops up at the left end of the strip, swims to the right end
+        // and sinks back down.
+        var boxWidth = box.getBoundingClientRect().width;
+        var end = Math.max(boxWidth - 2 * inset - boxWidth * FIN_WIDTH, 0) + "px";
         var surface = Math.min(POP_MS / duration, 0.2);
         var animation = fin.animate(
             [

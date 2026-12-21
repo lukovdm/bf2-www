@@ -8,6 +8,8 @@
     var FIN_WIDTH = 0.1; // fraction of the box width
     var POP_MS = 700; // how long the fin takes to pop up and to sink
     var CORNER_GAP_PX = 4; // extra room between the fin and a rounded corner
+    var BOB_DEPTH = 0.08; // how far the fin dips while swimming, as a fraction of its height
+    var BOB_MS = 650; // time for one dip down or back up
     var MIN_BOX_WIDTH = 80; // ignore tiny white things such as badges
     var IGNORE = "a, button, input, select, textarea, label, summary, iframe, [role=button]";
 
@@ -96,14 +98,24 @@
         var water = document.createElement("div");
         water.setAttribute("aria-hidden", "true");
         water.style.cssText = "position:fixed;overflow:hidden;pointer-events:none;z-index:1000;";
-        var fin = document.createElement("img");
-        fin.src = imageUrl;
-        fin.alt = "";
-        fin.className = "nodeco"; // no rounded corners or box shadow from the global img style
-        fin.style.cssText =
-            "position:absolute;left:0;bottom:0;display:block;height:auto;";
+        // The fin moves across; the image inside it bobs up and down.
+        var fin = document.createElement("div");
+        fin.style.cssText = "position:absolute;left:0;bottom:0;";
+        var image = document.createElement("img");
+        image.src = imageUrl;
+        image.alt = "";
+        image.className = "nodeco"; // no rounded corners or box shadow from the global img style
+        image.style.cssText = "display:block;width:100%;height:auto;";
+        fin.appendChild(image);
         water.appendChild(fin);
         document.body.appendChild(water);
+
+        // Only bob down into the box: moving up would lift the flat bottom of
+        // the fin off the box edge.
+        image.animate(
+            [{ transform: "translateY(0)" }, { transform: "translateY(" + BOB_DEPTH * 100 + "%)" }],
+            { duration: BOB_MS, iterations: Infinity, direction: "alternate", easing: "ease-in-out" }
+        );
 
         // Stay clear of the rounded top corners of the box, so the fin never
         // pops up over a corner where the box edge already curves down.

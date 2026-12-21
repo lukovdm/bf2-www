@@ -8,20 +8,38 @@
     var FIN_WIDTH = 0.1; // fraction of the box width
     var POP_MS = 700; // how long the fin takes to pop up and to sink
     var CORNER_GAP_PX = 4; // extra room between the fin and a rounded corner
-    var BOB_DEPTH = 0.08; // how far the fin dips while swimming, as a fraction of its height
-    var BOB_MS = 650; // time for one dip down or back up
+    var BEAT_DEPTH = 0.18; // how far the fin dips on the loudest note, as a fraction of its height
+    var BOB_DEPTH = 0.08; // without the beat curve: a steady dip...
+    var BOB_MS = 650; // ...down or back up in this time
     var MIN_BOX_WIDTH = 80; // ignore tiny white things such as badges
     var IGNORE = "a, button, input, select, textarea, label, summary, iframe, [role=button]";
 
     var script = document.currentScript;
     var imageUrl = script.dataset.image;
     var soundUrl = script.dataset.sound;
+    var beatUrl = script.dataset.beat;
 
     var count = 0;
     var lastClick = 0;
     var lastBox = null;
     var running = false;
     var audio = null;
+    var beat = null; // how loud the song is over time: {rate: values per second, values: 0 to 1}
+
+    // The beat curve is made once from the song by scripts/make_beat_curve.py.
+    function loadBeat() {
+        if (!beatUrl || !window.fetch) {
+            return;
+        }
+        fetch(beatUrl)
+            .then(function (response) {
+                return response.json();
+            })
+            .then(function (data) {
+                beat = data;
+            })
+            .catch(function () {}); // the fin then bobs at a steady pace
+    }
 
     function isWhite(element) {
         var match = getComputedStyle(element).backgroundColor.match(/[\d.]+/g);
@@ -59,6 +77,7 @@
         if (!audio) {
             audio = new Audio(soundUrl);
             audio.preload = "auto";
+            loadBeat();
         }
         if (count >= CLICKS_NEEDED) {
             count = 0;
@@ -111,8 +130,9 @@
         document.body.appendChild(water);
 
         // Only bob down into the box: moving up would lift the flat bottom of
-        // the fin off the box edge.
-        image.animate(
+        // the fin off the box edge. This steady bob is replaced by dips on the
+        // beat as soon as the beat curve is loaded.
+        var bob = image.animate(
             [{ transform: "translateY(0)" }, { transform: "translateY(" + BOB_DEPTH * 100 + "%)" }],
             { duration: BOB_MS, iterations: Infinity, direction: "alternate", easing: "ease-in-out" }
         );
@@ -135,6 +155,14 @@
             water.style.width = Math.max(rect.width - 2 * inset, 0) + "px";
             water.style.top = rect.top - height + "px";
             water.style.height = height + "px";
+            if (beat && !audio.paused) {
+                if (bob) {
+                    bob.cancel();
+                    bob = null;
+                }
+                var index = Math.min(Math.floor(audio.currentTime * beat.rate), beat.values.length - 1);
+                image.style.transform = "translateY(" + beat.values[index] * BEAT_DEPTH * 100 + "%)";
+            }
             frame = requestAnimationFrame(follow);
         }
         follow();

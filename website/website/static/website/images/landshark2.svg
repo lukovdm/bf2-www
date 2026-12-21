@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Land shark seen from the side: a bottom holding a frisbee between the cheeks.
+     The flat bottom of the cheeks must stay on the bottom edge of the page. -->
+
+<svg
+   width="27mm"
+   height="23mm"
+   viewBox="0.5 3 27 23"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="landshark2.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="7.125638"
+     inkscape:cx="43.294369"
+     inkscape:cy="50.381453"
+     inkscape:window-width="1805"
+     inkscape:window-height="1131"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       id="far-cheek"
+       inkscape:label="far cheek"
+       style="fill:#fb8058"
+       d="M 1,26 C 1.5,18 6.0307604,13.720087 12.530761,13.720087 18.530761,13.720087 22.5,15 23,20 v 6 z"
+       sodipodi:nodetypes="csccc" />
+    <g
+       id="frisbee"
+       inkscape:label="frisbee">
+      <circle
+         id="frisbee-disc"
+         style="fill:#ffffff;stroke:#d4d4d4;stroke-width:0.9"
+         cx="14"
+         cy="12"
+         r="8.5" />
+      <circle
+         id="frisbee-rim"
+         style="fill:none;stroke:#cfcfcf;stroke-width:0.8"
+         cx="14"
+         cy="12"
+         r="6.5" />
+    </g>
+    <path
+       id="near-cheek"
+       inkscape:label="near cheek"
+       style="fill:#fca589"
+       d="M 3,26 C 4,19 9,14 15.5,14 22,14 27,17.628688 27,23 v 3 z"
+       sodipodi:nodetypes="csscc" />
+  </g>
+</svg>

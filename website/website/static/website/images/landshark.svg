@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="30.504972mm"
+   height="28.470833mm"
+   viewBox="0 0 30.504972 28.470833"
+   version="1.1"
+   id="svg1"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:export-bgcolor="#ffffff00">
+    <inkscape:page
+       x="-3.6494449e-21"
+       y="0"
+       width="30.504972"
+       height="28.470833"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-34.929792,-92.227755)">
+    <path
+       id="path3"
+       style="fill:#fb8058;stroke-linecap:round"
+       d="m 48.737077,105.44163 a 10.425513,10.679794 0 0 0 -10.425204,10.67996 10.425513,10.679794 0 0 0 1.005624,4.57699 h 18.83916 a 10.425513,10.679794 0 0 0 1.00614,-4.57699 10.425513,10.679794 0 0 0 -10.42572,-10.67996 z" />
+    <ellipse
+       style="fill:#ffffff;stroke:#d4d4d4;stroke-width:0.92724;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1"
+       id="path1"
+       cx="48.567635"
+       cy="105.61131"
+       rx="13.174223"
+       ry="12.919942" />
+    <path
+       id="path2"
+       style="fill:#fca589;stroke-linecap:round"
+       d="m 54.076803,106.28912 a 11.357876,10.849316 0 0 0 -11.357447,10.84947 11.357876,10.849316 0 0 0 0.628902,3.55999 h 21.457605 a 11.357876,10.849316 0 0 0 0.628903,-3.55999 11.357876,10.849316 0 0 0 -11.357963,-10.84947 z" />
+  </g>
+</svg>

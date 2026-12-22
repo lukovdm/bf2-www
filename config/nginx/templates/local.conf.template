@@ -59,7 +59,7 @@ server {
 
     if ( $host !~* ^(${DOMAIN})$ ) {return 444;}
 
-    error_page 500 /500;
+    error_page 500 502 /500;
 
 
     location / {
@@ -80,6 +80,7 @@ server {
     }
 
     location = /500 {
+       default_type text/html;
         alias /bf2-www/static/website/500.html;
     }
 }

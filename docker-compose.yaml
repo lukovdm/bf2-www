@@ -15,7 +15,7 @@ services:
     volumes:
       - static_volume:/bf2-www/static/
       - media_volume:/bf2-www/media/
-      - ./config/google-service-account.json:/bf2-www/google-service-account.json:ro
+      - ./config/google-service-account.json:/run/secrets/google-service-account.json:ro
     networks:
       - nginx_network
       - db_network

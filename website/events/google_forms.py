@@ -110,7 +110,8 @@ class GoogleFormsClient:
     def find_form(self, link):
         """The form id of the form with this share link.
 
-        Only forms that are shared with the service account can be found.
+        Only forms that are shared with the service account can be found, in
+        "My Drive" or in a shared drive.
         """
         wanted = published_id(link)
         if not wanted:
@@ -121,6 +122,9 @@ class GoogleFormsClient:
                 "q": "mimeType='application/vnd.google-apps.form' and trashed=false",
                 "fields": "nextPageToken, files(id)",
                 "pageSize": 100,
+                # without these forms in shared drives are not listed
+                "supportsAllDrives": True,
+                "includeItemsFromAllDrives": True,
             }
             if page_token:
                 params["pageToken"] = page_token

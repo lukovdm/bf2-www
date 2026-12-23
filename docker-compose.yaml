@@ -79,5 +79,5 @@ volumes:
     driver: local
     driver_opts:
       type: none
-      device: ${PWD}/bf2-www/log/nginx/
+      device: /var/log/nginx/
       o: bind

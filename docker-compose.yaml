@@ -23,7 +23,7 @@ services:
       - db
 
   nginx:
-    image: nginx
+    image: "nginx:1.31"
     restart: always
     ports:
       - 80:80

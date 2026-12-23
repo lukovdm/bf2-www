@@ -74,11 +74,11 @@ volumes:
     driver: local
     driver_opts:
       type: none
-      device: ${PWD}/bf2-www/dhparam/
+      device: ${PWD}/dhparam/
       o: bind
   nginx_logs:
     driver: local
     driver_opts:
       type: none
-      device: /var/log/nginx/
+      device: /var/log/bf2-www/nginx/
       o: bind

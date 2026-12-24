@@ -1,8 +1,8 @@
 # Use the official Python image from the Docker Hub
-FROM python:3.14
+FROM python:3.15
 
 # Install uv, see https://docs.astral.sh/uv/guides/integration/docker/
-COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14 /uv /uvx /bin/
 
 # These environment variables prevent __pycache__/ files and make uv install
 # into the project virtualenv at /bf2-www/.venv

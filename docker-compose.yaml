@@ -15,6 +15,7 @@ services:
     volumes:
       - static_volume:/bf2-www/static/
       - media_volume:/bf2-www/media/
+      - ./config/google-service-account.json:/run/secrets/google-service-account.json:ro
     networks:
       - nginx_network
       - db_network
@@ -22,7 +23,7 @@ services:
       - db
 
   nginx:
-    image: nginx
+    image: "nginx:1.31"
     restart: always
     ports:
       - 80:80
@@ -79,5 +80,5 @@ volumes:
     driver: local
     driver_opts:
       type: none
-      device: /home/luko/bf2-www/log/nginx/
+      device: /var/log/bf2-www/nginx/
       o: bind

@@ -74,7 +74,7 @@ volumes:
     driver: local
     driver_opts:
       type: none
-      device: ${PWD}/dhparam/
+      device: /home/luko/bf2-www/dhparam/
       o: bind
   nginx_logs:
     driver: local
